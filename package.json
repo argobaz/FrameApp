@@ -1,0 +1,83 @@
+{
+  "name": "frameapp",
+  "productName": "FrameApp",
+  "version": "1.0.0",
+  "description": "Free screen recorder and screenshot tool for Windows",
+  "main": "src/main.js",
+  "author": "argobaz",
+  "license": "MIT",
+  "private": true,
+  "homepage": "https://github.com/argobaz/FrameApp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/argobaz/FrameApp.git"
+  },
+  "scripts": {
+    "start": "electron .",
+    "icons": "node scripts/make-icon.js",
+    "dist": "electron-builder --win nsis --x64 --publish never"
+  },
+  "build": {
+    "appId": "com.frameapp.app",
+    "productName": "FrameApp",
+    "copyright": "Copyright © 2026 argobaz",
+    "compression": "maximum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "extraFiles": [
+      {
+        "from": "THIRD-PARTY-NOTICES.txt",
+        "to": "THIRD-PARTY-NOTICES.txt"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE.txt"
+      }
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "artifactName": "FrameApp-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "FrameApp",
+      "uninstallDisplayName": "FrameApp",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.3.0"
+  }
+}

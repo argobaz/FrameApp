@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:">
+<title>FrameApp</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="preview.css">
+</head>
+<body>
+<div class="titlebar">
+  <div class="brand"><span class="logo"></span>FrameApp</div>
+  <div class="title" id="title">Preview</div>
+  <div class="winbtns">
+    <button class="winbtn" id="minBtn" title="Minimize"><i data-icon="minus"></i></button>
+    <button class="winbtn" id="maxBtn" title="Maximize"><i data-icon="max"></i></button>
+    <button class="winbtn close" id="closeBtn" title="Close"><i data-icon="x"></i></button>
+  </div>
+</div>
+
+<div class="body">
+  <aside class="tools" id="tools">
+    <button class="tool" data-tool="pen" title="Pen (P)"><i data-icon="pen"></i></button>
+    <button class="tool" data-tool="rect" title="Rectangle (R)"><i data-icon="rect"></i></button>
+    <button class="tool" data-tool="arrow" title="Arrow (A)"><i data-icon="arrow"></i></button>
+    <button class="tool" data-tool="text" title="Text (T)"><i data-icon="text"></i></button>
+    <button class="tool" data-tool="blur" title="Blur / pixelate (B)"><i data-icon="blur"></i></button>
+    <div class="tsep"></div>
+    <div class="colors" id="colors">
+      <button class="sw active" data-c="#ef4444" style="--c:#ef4444" title="Red"></button>
+      <button class="sw" data-c="#facc15" style="--c:#facc15" title="Yellow"></button>
+      <button class="sw" data-c="#22c55e" style="--c:#22c55e" title="Green"></button>
+      <button class="sw" data-c="#3b82f6" style="--c:#3b82f6" title="Blue"></button>
+      <button class="sw" data-c="#a855f7" style="--c:#a855f7" title="Purple"></button>
+      <button class="sw" data-c="#ffffff" style="--c:#ffffff" title="White"></button>
+      <button class="sw" data-c="#000000" style="--c:#000000" title="Black"></button>
+    </div>
+    <div class="tsep"></div>
+    <div class="sizes" id="sizes">
+      <button class="sz" data-s="0" title="Thin"><span style="--d:5px"></span></button>
+      <button class="sz active" data-s="1" title="Medium"><span style="--d:9px"></span></button>
+      <button class="sz" data-s="2" title="Thick"><span style="--d:13px"></span></button>
+    </div>
+    <div class="tsep"></div>
+    <button class="tool" id="undoBtn" title="Undo (Ctrl+Z)"><i data-icon="undo"></i></button>
+    <button class="tool" id="redoBtn" title="Redo (Ctrl+Y)"><i data-icon="redo"></i></button>
+  </aside>
+
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <video id="vid" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>
+    <input id="textIn" class="text-in" spellcheck="false" placeholder="Type, then press Enter">
+    <div class="loading" id="loading"><span class="spin"></span></div>
+  </div>
+</div>
+
+<footer class="bar">
+  <button class="act" id="copyBtn" title="Copy to the clipboard (Ctrl+C)"><i data-icon="copy"></i><span>Copy</span></button>
+  <button class="act" id="saveBtn" title="Save to another location (Ctrl+S)"><i data-icon="download"></i><span>Save As</span></button>
+  <button class="act" id="folderBtn" title="Show the file in its folder"><i data-icon="folder"></i><span>Show in Folder</span></button>
+  <button class="act danger" id="delBtn" title="Move to the Recycle Bin (Del)"><i data-icon="trash"></i><span>Delete</span></button>
+  <div class="info"><div id="fname"></div><small id="fmeta"></small></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="icons.js"></script>
+<script src="common.js"></script>
+<script src="preview.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>FrameApp toolbar</title>
+<link rel="stylesheet" href="theme.css">
+<style>
+  /* The window is exactly the toolbar. It never shows up in captures (content protection). */
+  html, body { background: transparent; height: 100%; }
+  .dock {
+    height: 100%; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 1px;
+    padding: 3px 2px; border-radius: 9px; background: rgba(16, 13, 27, .9); border: 1px solid #3b3358;
+  }
+  .grip {
+    width: 100%; height: 9px; flex: none; -webkit-app-region: drag; cursor: move; border-radius: 5px;
+    display: grid; place-items: center;
+  }
+  .grip:hover { background: rgba(255, 255, 255, .07); }
+  .grip i { width: 12px; height: 4px; background-image: radial-gradient(circle, #7c739c .9px, transparent 1.1px); background-size: 3px 2px; display: block; }
+  .b {
+    width: 22px; height: 22px; flex: none; border: 0; border-radius: 6px; background: transparent; color: #cfc9e6;
+    display: grid; place-items: center; transition: background .15s, color .15s, box-shadow .08s linear; position: relative;
+    --lv: 0px; padding: 0;
+  }
+  .b:hover { background: #2a2342; color: #fff; }
+  .b .icon { width: 14px; height: 14px; stroke-width: 2.2; }
+  .b:disabled { opacity: .35; background: transparent; cursor: default; }
+  #recBtn .icon, #miniRec .icon { color: #f87171; }
+  .b.rec { background: #ef4444; animation: pulse 1.4s infinite; }
+  .b.rec .icon { color: #fff !important; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .6; } }
+  #shotBtn .icon { color: #c4b5fd; }
+  .b.au { box-shadow: inset 0 0 0 var(--lv) rgba(167, 139, 250, .35); }
+  .b.au.on { color: #c4b5fd; }
+  .b.au.off { color: #5f5a78; }
+  .b.au.off:hover { color: #cfc9e6; }
+  .b.au.on::after { content: ""; position: absolute; right: 2px; top: 2px; width: 4px; height: 4px; border-radius: 50%; background: #22c55e; }
+  .sep { width: 14px; height: 1px; background: #3b3358; flex: none; margin: 2px 0; }
+  .col { width: 22px; height: 10px; flex: none; border: 0; border-radius: 4px; background: transparent; color: #625c7c; display: grid; place-items: center; margin-top: auto; padding: 0; }
+  .col:hover { background: #2a2342; color: #fff; }
+  .col .icon { width: 11px; height: 11px; }
+  .collapsed .full { display: none; }
+  .mini { display: none; }
+  .collapsed .mini { display: grid; }
+  .collapsed .col { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="dock" id="dock">
+  <div class="grip" title="Drag to move"><i></i></div>
+  <button class="b mini" id="miniRec"><i data-icon="film"></i></button>
+  <button class="b full" id="shotBtn" title="Screenshot — select an area"><i data-icon="camera"></i></button>
+  <button class="b full" id="recBtn"><i data-icon="film"></i></button>
+  <div class="sep full"></div>
+  <button class="b au full" id="sysBtn"><i data-icon="volume"></i></button>
+  <button class="b au full" id="micBtn"><i data-icon="mic"></i></button>
+  <div class="sep full"></div>
+  <button class="b full" id="galBtn" title="Gallery"><i data-icon="stack"></i></button>
+  <button class="b full" id="setBtn" title="Settings"><i data-icon="gear"></i></button>
+  <button class="col" id="colBtn"><i data-icon="chevUp"></i></button>
+</div>
+<script src="icons.js"></script>
+<script src="dock.js"></script>
+</body>
+</html>

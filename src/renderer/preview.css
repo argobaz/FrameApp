@@ -1,0 +1,66 @@
+body { display: flex; flex-direction: column; }
+.body { flex: 1; display: flex; min-height: 0; position: relative; }
+
+.tools {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%); z-index: 5;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px;
+  background: rgba(21, 18, 31, .94); border: 1px solid var(--border2); border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, .5); backdrop-filter: blur(8px);
+}
+.video .tools { display: none; }
+.tool { width: 38px; height: 38px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); display: grid; place-items: center; transition: .15s; }
+.tool:hover { background: var(--panel3); color: var(--text); }
+.tool.active { background: var(--accent); color: #fff; box-shadow: 0 4px 14px var(--glow); }
+.tool:disabled { opacity: .3; cursor: default; background: transparent; }
+.tool .icon { width: 18px; height: 18px; }
+.tsep { width: 24px; height: 1px; background: var(--border2); margin: 4px 0; }
+.colors { display: grid; grid-template-columns: 1fr; gap: 5px; }
+.sw { width: 20px; height: 20px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .12); background: var(--c); transition: .15s; }
+.sw:hover { transform: scale(1.12); }
+.sw.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent); }
+.sizes { display: flex; flex-direction: column; gap: 2px; }
+.sz { width: 38px; height: 26px; border: 0; border-radius: 8px; background: transparent; display: grid; place-items: center; }
+.sz span { width: var(--d); height: var(--d); border-radius: 50%; background: var(--muted); }
+.sz:hover { background: var(--panel3); }
+.sz.active span { background: #fff; box-shadow: 0 0 8px var(--glow); }
+
+.stage {
+  flex: 1; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 22px 22px 22px 80px;
+  background-color: #08070d;
+  background-image: radial-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+.video .stage { padding: 22px; }
+#cv { display: none; box-shadow: 0 20px 60px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .06); background: #000; }
+.image #cv { display: block; }
+#cv.draw { cursor: crosshair; }
+#cv.textc { cursor: text; }
+#vid { display: none; max-width: 100%; max-height: 100%; border-radius: 8px; background: #000; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); outline: none; }
+.video #vid { display: block; }
+.text-in {
+  position: fixed; display: none; z-index: 10; min-width: 160px; background: rgba(10, 8, 18, .55); border: 1px dashed #a78bfa;
+  outline: none; font-weight: 700; padding: 2px 6px; border-radius: 4px; color: #fff;
+}
+.loading { position: absolute; inset: 0; display: grid; place-items: center; }
+.loading.hide { display: none; }
+.spin { width: 30px; height: 30px; border-radius: 50%; border: 3px solid #3b3358; border-top-color: #a78bfa; animation: sp .8s linear infinite; }
+@keyframes sp { to { transform: rotate(360deg); } }
+
+.bar {
+  height: 66px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 14px;
+  border-top: 1px solid var(--border); background: linear-gradient(0deg, #110e1c, #15121f);
+}
+.act {
+  height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--panel2);
+  color: var(--text); font-weight: 700; display: flex; align-items: center; gap: 9px; transition: .15s;
+}
+.act .icon { color: var(--accent2); }
+.act:hover { border-color: var(--accent); background: #221c36; transform: translateY(-1px); }
+.act.danger .icon { color: #f87171; }
+.act.danger:hover { border-color: #ef4444; background: #2a1219; }
+.act.danger.armed { background: #7f1d1d; border-color: #ef4444; }
+.act.danger.armed .icon { color: #fff; }
+.info { margin-left: auto; text-align: right; min-width: 0; padding-left: 12px; }
+.info div { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.info small { color: var(--muted); font-size: 11.5px; }
+@media (max-width: 860px) { .act span { display: none; } .act { padding: 0 13px; } }

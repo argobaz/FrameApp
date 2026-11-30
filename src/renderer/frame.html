@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>FrameApp recording area</title>
+<style>
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  .f { position: fixed; inset: 1px; border: 2px dashed rgba(167, 139, 250, .9); border-radius: 3px; animation: glow 1.6s ease-in-out infinite; }
+  .c { position: fixed; width: 16px; height: 16px; border: 3px solid #ef4444; }
+  .tl { left: 0; top: 0; border-right: 0; border-bottom: 0; }
+  .tr { right: 0; top: 0; border-left: 0; border-bottom: 0; }
+  .bl { left: 0; bottom: 0; border-right: 0; border-top: 0; }
+  .br { right: 0; bottom: 0; border-left: 0; border-top: 0; }
+  @keyframes glow { 50% { border-color: rgba(239, 68, 68, .9); } }
+</style>
+</head>
+<body><div class="f"></div><div class="c tl"></div><div class="c tr"></div><div class="c bl"></div><div class="c br"></div></body>
+</html>

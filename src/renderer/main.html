@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data: blob:; media-src 'self' file: blob:">
+<title>FrameApp</title>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div class="titlebar">
+  <div class="brand"><span class="logo"></span>FrameApp</div>
+  <div class="title"></div>
+  <div class="winbtns">
+    <button class="winbtn" id="minBtn" title="Minimize"><i data-icon="minus"></i></button>
+    <button class="winbtn close" id="closeBtn" title="Hide to tray"><i data-icon="x"></i></button>
+  </div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button class="tab active" data-tab="record"><i data-icon="record"></i>Record</button>
+  <button class="tab" data-tab="gallery"><i data-icon="image"></i>Gallery</button>
+  <button class="tab" data-tab="settings"><i data-icon="sliders"></i>Settings</button>
+  <span class="tab-ink" id="ink"></span>
+</nav>
+
+<main>
+  <!-- RECORD -->
+  <section id="tab-record" class="page active">
+    <div class="label">Capture area</div>
+    <div class="modes">
+      <button class="mode" data-mode="full">
+        <div class="mode-ico"><i data-icon="monitor"></i></div>
+        <div class="mode-t">Full Screen</div>
+        <div class="mode-s">Record the whole screen</div>
+      </button>
+      <button class="mode" data-mode="region">
+        <div class="mode-ico"><i data-icon="scan"></i></div>
+        <div class="mode-t">Select Area</div>
+        <div class="mode-s">Drag to pick a region</div>
+      </button>
+    </div>
+
+    <div class="label">Audio</div>
+    <div class="card">
+      <div class="row">
+        <div class="row-ico"><i data-icon="volume"></i></div>
+        <div class="row-txt"><div>System audio</div><small>Games, videos, music — everything you hear</small></div>
+        <label class="switch"><input type="checkbox" id="sysAudio"><span></span></label>
+      </div>
+      <div class="vol" id="sysVolRow"><input type="range" min="0" max="200" step="5" id="sysVol" aria-label="System audio level"><span id="sysVolTxt">100%</span></div>
+      <div class="sep"></div>
+      <div class="row">
+        <div class="row-ico"><i data-icon="mic"></i></div>
+        <div class="row-txt"><div>Microphone</div><small id="micName">Off</small></div>
+        <label class="switch"><input type="checkbox" id="micOn"><span></span></label>
+      </div>
+      <div class="mic-extra" id="micExtra">
+        <select id="micSelect" aria-label="Microphone"></select>
+        <div class="meter" title="Microphone level"><div id="meterBar"></div></div>
+      </div>
+      <div class="vol" id="micVolRow"><input type="range" min="0" max="200" step="5" id="micVol" aria-label="Microphone level"><span id="micVolTxt">100%</span></div>
+      <div class="hint-sm">While recording you can switch both on or off with the 🔊 / 🎤 buttons on the timer bar or the toolbar, and scroll over them to change the level.</div>
+    </div>
+
+    <button id="recBtn" class="rec-btn">
+      <span class="rec-dot"></span><span id="recTxt">Start Recording</span>
+      <kbd>Ctrl+Shift+F9</kbd>
+    </button>
+    <button id="shotBtn" class="shot-btn">
+      <i data-icon="camera"></i><span>Take Screenshot</span>
+      <kbd>Ctrl+Shift+F10</kbd>
+    </button>
+
+    <button class="footer-path" id="pathLink" title="Open the captures folder">
+      <i data-icon="folder"></i><span id="pathTxt"></span>
+    </button>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="tab-gallery" class="page">
+    <div class="gal-head">
+      <div class="label" style="margin:0">Recent captures</div>
+      <div class="gal-actions">
+        <button class="ghost" id="galRefresh" title="Refresh"><i data-icon="refresh"></i></button>
+        <button class="ghost" id="galOpen"><i data-icon="folder"></i>Open folder</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="galEmpty">
+      <div class="empty-ico"><i data-icon="film"></i></div>
+      <div>No captures yet</div>
+      <small>Your videos and screenshots will show up here.</small>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="tab-settings" class="page">
+    <div class="label">Save location</div>
+    <div class="card">
+      <div class="row">
+        <div class="row-ico"><i data-icon="folder"></i></div>
+        <div class="row-txt"><div>Auto-save folder</div><small id="dirTxt" class="path"></small></div>
+        <button class="btn sm" id="dirBtn">Change</button>
+      </div>
+      <div class="sep"></div>
+      <div class="row">
+        <div class="row-ico"><i data-icon="download"></i></div>
+        <div class="row-txt"><div>Ask where to save every time</div><small>When off, captures go straight to the folder above</small></div>
+        <label class="switch"><input type="checkbox" id="askLoc"><span></span></label>
+      </div>
+    </div>
+
+    <div class="label">Video</div>
+    <div class="card">
+      <div class="row">
+        <div class="row-ico"><i data-icon="gauge"></i></div>
+        <div class="row-txt"><div>Frame rate</div><small>60 FPS is smoother for games</small></div>
+        <div class="seg" id="fpsSeg"><button data-v="30">30</button><button data-v="60">60</button></div>
+      </div>
+      <div class="sep"></div>
+      <div class="row">
+        <div class="row-ico"><i data-icon="sparkles"></i></div>
+        <div class="row-txt"><div>Quality</div><small>Higher = bigger files</small></div>
+        <div class="seg" id="qSeg"><button data-v="normal">Normal</button><button data-v="high">High</button><button data-v="max">Best</button></div>
+      </div>
+      <div class="sep"></div>
+      <div class="row">
+        <div class="row-ico"><i data-icon="clock"></i></div>
+        <div class="row-txt"><div>3-second countdown</div><small>Get ready before the recording starts</small></div>
+        <label class="switch"><input type="checkbox" id="countdown"><span></span></label>
+      </div>
+      <div class="sep"></div>
+      <div class="row">
+        <div class="row-ico"><i data-icon="eye"></i></div>
+        <div class="row-txt"><div>Hide this window while recording</div><small>Keeps FrameApp out of full-screen recordings</small></div>
+        <label class="switch"><input type="checkbox" id="hideOnRecord"><span></span></label>
+      </div>
+      <div class="sep"></div>
+      <div class="row">
+        <div class="row-ico"><i data-icon="monitor"></i></div>
+        <div class="row-txt"><div>Screen to record</div><small>For full-screen recordings</small></div>
+        <select id="displaySel" aria-label="Screen"></select>
+      </div>
+    </div>
+
+    <div class="label">On-screen controls</div>
+    <div class="card">
+      <div class="row">
+        <div class="row-ico"><i data-icon="stack"></i></div>
+        <div class="row-txt"><div>Desktop toolbar</div><small>Quick bar on the edge of the screen · never recorded</small></div>
+        <label class="switch"><input type="checkbox" id="dockOn"><span></span></label>
+      </div>
+      <div class="sep"></div>
+      <div class="row">
+        <div class="row-ico"><i data-icon="clock"></i></div>
+        <div class="row-txt"><div>Timer bar while recording</div><small>Never shows up in your recordings</small></div>
+        <div class="seg" id="ctlSeg"><button data-v="mini">Small</button><button data-v="hidden">Hidden</button></div>
+      </div>
+      <div class="note" id="ctlNote"></div>
+    </div>
+
+    <div class="label">Shortcuts</div>
+    <div class="card">
+      <div class="row slim"><div class="row-txt"><div>Start / stop recording</div></div><span class="hk" id="hkRec"></span></div>
+      <div class="sep"></div>
+      <div class="row slim"><div class="row-txt"><div>Take a screenshot</div></div><span class="hk" id="hkShot"></span></div>
+      <div class="sep"></div>
+      <div class="row slim"><div class="row-txt"><div>Cancel the area selection</div></div><span class="hk"><kbd>Esc</kbd></span></div>
+    </div>
+
+    <div class="about">
+      <div class="about-line"><span class="logo-sm"></span><span id="aboutTxt">FrameApp</span></div>
+      <button class="ghost quit" id="quitBtn"><i data-icon="power"></i>Quit FrameApp</button>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="icons.js"></script>
+<script src="common.js"></script>
+<script src="main-ui.js"></script>
+</body>
+</html>

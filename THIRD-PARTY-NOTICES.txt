@@ -1,0 +1,32 @@
+FrameApp - third-party software notices
+=======================================
+
+FrameApp itself is free and open source under the MIT License (see LICENSE).
+The FrameApp installer also contains the following third-party software.
+
+
+1. FFmpeg 6.1.1 ("essentials" build by gyan.dev)
+------------------------------------------------
+License: GNU General Public License, version 3 (GPL-3.0)
+
+FFmpeg is included unmodified as a separate program (ffmpeg.exe). FrameApp runs it
+to turn recordings into MP4 files.
+
+  Project:          https://ffmpeg.org
+  Source code:      https://ffmpeg.org/download.html  (release 6.1.1, git tag n6.1.1)
+  Windows build:    https://www.gyan.dev/ffmpeg/builds/
+  Packaged through: https://github.com/eugeneware/ffmpeg-static (npm "ffmpeg-static")
+
+The full license text is installed next to the program:
+  <FrameApp folder>\resources\app.asar.unpacked\node_modules\ffmpeg-static\ffmpeg.exe.LICENSE
+
+
+2. Electron 45 and Chromium
+---------------------------
+Electron is licensed under the MIT License; Chromium and its components use BSD-style
+and other open-source licenses.
+
+  Project: https://www.electronjs.org
+
+The license texts are installed in the FrameApp folder as
+LICENSE.electron.txt and LICENSES.chromium.html.
